@@ -270,6 +270,40 @@ dialog p{margin:0 0 12px}
 }
 footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  
+/* ---------- popup maintenance ---------- */
+#maintenancePopup {
+  border: 4px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 28px;
+  width: min(450px, 90vw);
+  text-align: center;
+}
+
+#maintenancePopup::backdrop {
+  background: rgba(26, 16, 48, .75);
+}
+
+#maintenancePopup h2 {
+  font-family: "Bowlby One", Impact, sans-serif;
+  font-size: 1.5rem;
+  margin: 0 0 15px;
+}
+
+#maintenancePopup p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+#maintenancePopup button {
+  background: var(--slime);
+}
+
+  
 </style>
 </head>
 
@@ -341,6 +375,18 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
 </script>
   
 <body>
+  <dialog id="maintenancePopup">
+  <h2>🚧 MAINTENANCE 🚧</h2>
+
+  <p>
+    Maintenance du site !!!<br>
+    Rendez-vous samedi matin pour une énorme mise à jour
+  </p>
+
+  <button id="closeMaintenance">
+    J'ai compris !
+  </button>
+</dialog>
 <main>
   <h1>Mon dégoût de MMI</h1>
   <div class="sub">Jauge officielle d’écœurement, remplie à la main</div>
@@ -1338,6 +1384,21 @@ if(r.error || !r.data || !r.data.success){
   renderChart(); renderHistory();
   setTimeout(renderGauge, 150);          // petite montée au chargement
 })();
+</script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const popup = document.getElementById("maintenancePopup");
+  const closeButton = document.getElementById("closeMaintenance");
+
+  // Ouverture automatique à chaque visite
+  popup.showModal();
+
+  // Fermeture au clic sur le bouton
+  closeButton.addEventListener("click", function () {
+    popup.close();
+  });
+});
 </script>
 </body>
 </html>
