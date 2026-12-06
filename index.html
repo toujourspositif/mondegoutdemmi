@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon dégoût de MMI</title>
+<title>Mon dégoût</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#ff7ab8">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dégoût MMI">
+<meta name="apple-mobile-web-app-title" content="Mon dégoût">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
   
 <script src="vendor/supabase.js"></script>
@@ -242,6 +242,36 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:4px 0 0
 .like .heart{font-size:1.15em;line-height:1}
 .like[aria-pressed=true]{background:#ffd6e8;color:#b0003a}
 
+/* ---------- 45-85 % : moustiques (clic pour les écraser) ---------- */
+.mq-layer{position:absolute;left:5px;right:5px;top:5px;bottom:5px;z-index:8;pointer-events:none;overflow:hidden;border-radius:15px 15px 70px 70px}
+.mq{position:absolute;left:0;top:0;width:34px;height:28px;pointer-events:auto;cursor:crosshair;touch-action:none;will-change:transform;-webkit-tap-highlight-color:transparent}
+.mq:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.mq-in{width:100%;height:100%}
+.mq-in svg{width:100%;height:100%;display:block;overflow:visible}
+.mq .mw{transform-box:fill-box;transform-origin:50% 100%;animation:mqbuzz .07s linear infinite alternate}
+.mq .mw.b{animation-delay:-.035s}
+@keyframes mqbuzz{to{transform:scaleY(.25)}}
+.mq.splat{cursor:default;pointer-events:none}
+.mq.splat .mq-in{animation:mqsplat 1.1s ease-out forwards}
+@keyframes mqsplat{0%{transform:scale(.6)}15%{transform:scale(1.6)}30%{transform:scale(1.25)}70%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.mq.leave{pointer-events:none}
+.mq.leave .mq-in{animation:mqleave .4s forwards}
+@keyframes mqleave{to{opacity:0;transform:scale(.4)}}
+
+/* ---------- commentaires sous les actualités ---------- */
+.like.static{border:3px solid var(--ink);background:var(--paper);font-weight:700;box-shadow:none;cursor:default}
+.cmt-toggle[aria-expanded=true]{background:var(--paper)}
+.comments{margin-top:10px;border:3px solid var(--ink);background:var(--paper);padding:10px;display:flex;flex-direction:column;gap:10px}
+.c-list{display:flex;flex-direction:column;gap:8px}
+.c-item{background:var(--white);border:2px solid var(--ink);padding:6px 10px}
+.c-item.mine{background:#f2ffd6}
+.c-text{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:.98rem}
+.c-author{font-size:.75rem;font-weight:700;border:2px solid var(--ink);background:var(--blue);color:var(--white);padding:0 6px;text-transform:uppercase}
+.c-note{font-size:.88rem;font-weight:700;margin:0}
+.c-form textarea{min-height:60px}
+.c-form .c-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.c-form .count{margin:0;margin-left:auto}
+
 /* ---------- légal : consentement, liens, signalement ---------- */
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:0}
 .check input{width:auto;margin-top:4px;flex:none}
@@ -250,6 +280,24 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:4px 0 0
 .legal-nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:23px;font-size:.8rem;font-weight:500}
 .legal-nav a{color:var(--ink);background:none;border:0;padding:0;box-shadow:none;text-decoration:underline}
 .legal-nav a:hover{text-decoration-thickness:2px}
+
+/* ---------- clubs ---------- */
+select{font:inherit;font-weight:700;color:var(--ink);background:var(--white);border:3px solid var(--ink);padding:8px 10px;max-width:100%;cursor:pointer}
+.clubbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-12px 0 26px;font-weight:700}
+.clubbar label{margin:0}
+.clubbar select{flex:1 1 220px;min-width:0;box-shadow:4px 4px 0 var(--ink)}
+.invite{font-weight:700;background:var(--white);border:3px solid var(--ink);padding:8px 10px}
+@media (max-width:1000px){.layout.solo aside{order:0}}
+
+dialog.wide{width:min(620px,94vw);max-height:90vh;overflow:auto}
+.tabs.wrap{flex-wrap:wrap}
+.mood-row{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:0 0 8px}
+.mood-row label{margin:0;font-size:.85rem}
+.member-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto}
+.member-list li{display:flex;gap:10px;align-items:center;background:var(--white);border:2px solid var(--ink);padding:6px 10px}
+.member-list .grow{flex:1;overflow-wrap:anywhere;font-weight:700}
+.danger-zone{border:3px solid var(--red);background:var(--white);padding:12px;margin:0 0 12px}
+.link-box{font-size:.9rem;background:var(--white);border:2px solid var(--ink);padding:6px 10px;overflow-wrap:anywhere;margin:0 0 12px}
 
 /* ---------- connexion ---------- */
 dialog{border:4px solid var(--ink);background:var(--paper);box-shadow:var(--shadow);padding:22px;width:min(420px,92vw);color:var(--ink)}
@@ -270,40 +318,6 @@ dialog p{margin:0 0 12px}
 }
 footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-  
-/* ---------- popup maintenance ---------- */
-#maintenancePopup {
-  border: 4px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 8px 8px 0 var(--ink);
-  padding: 28px;
-  width: min(450px, 90vw);
-  text-align: center;
-}
-
-#maintenancePopup::backdrop {
-  background: rgba(26, 16, 48, .75);
-}
-
-#maintenancePopup h2 {
-  font-family: "Bowlby One", Impact, sans-serif;
-  font-size: 1.5rem;
-  margin: 0 0 15px;
-}
-
-#maintenancePopup p {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 22px;
-}
-
-#maintenancePopup button {
-  background: var(--slime);
-}
-
-  
 </style>
 </head>
 
@@ -375,20 +389,8 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
 </script>
   
 <body>
-  <dialog id="maintenancePopup">
-  <h2>🚧 MAINTENANCE 🚧</h2>
-
-  <p>
-    Maintenance du site !!!<br>
-    Rendez-vous <strong>samedi matin</strong> pour une énorme mise à jour
-  </p>
-
-  <button id="closeMaintenance">
-    J'ai compris !
-  </button>
-</dialog>
 <main>
-  <h1>Mon dégoût de MMI</h1>
+  <h1 id="siteTitle">Mon dégoût</h1>
   <div class="sub">Jauge officielle d’écœurement, remplie à la main</div>
 
   <div class="bar">
@@ -397,19 +399,46 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
     <button class="primary small" id="btnLogin">Se connecter</button>
     <button class="small" id="btnLogout" hidden>Se déconnecter</button>
   </div>
-  <div class="sub">Maintenance du site !!! Rendez-vous samedi matin pour une énorme mise à jour</div>
 
-  <div class="layout">
+  <div class="clubbar" id="clubBar" hidden>
+    <label for="clubSelect">Mon espace</label>
+    <select id="clubSelect"></select>
+  </div>
+
+  <div class="layout solo" id="layout">
     <!-- ======== COLONNE GAUCHE : CLASSEMENT ======== -->
     <aside>
-      <section class="card" id="profileCard">
-        <h2>Ma phrase d’accroche</h2>
-        <div id="guestCta">
-          <p>Connecte-toi pour apparaître au classement et laisser ta phrase de désespoir.</p>
+      <!-- Jauge perso / invité : on pousse à rejoindre un club -->
+      <section class="card" id="clubPitch">
+        <h2>Rejoins un club</h2>
+        <p class="invite" id="pitchInvite" hidden></p>
+        <p id="pitchText"></p>
+        <div class="row" id="pitchGuestBtns">
+          <button class="primary" id="pitchLogin" type="button">Se connecter / S’inscrire</button>
         </div>
-        <div id="phraseForm" hidden>
+        <div class="row" id="pitchBtns" hidden>
+          <button class="primary" id="pitchJoin" type="button">Rejoindre un club</button>
+          <button id="pitchCreate" type="button">Créer mon club</button>
+        </div>
+      </section>
+
+      <!-- Club ouvert -->
+      <section class="card" id="clubInfo" hidden>
+        <h2 id="clubName">Mon club</h2>
+        <p class="hint" id="clubMeta"></p>
+        <div class="row">
+          <button class="up small" id="clubManage" type="button" hidden>Gérer mon club</button>
+          <button class="primary small" id="clubCopy" type="button">Copier le lien d’invitation</button>
+          <button class="danger small" id="clubLeave" type="button">Quitter ce club</button>
+        </div>
+        <p class="status" id="clubMsg" role="status" style="margin:10px 0 0"></p>
+      </section>
+
+      <section class="card" id="profileCard" hidden>
+        <h2>Ma phrase d’accroche</h2>
+        <div id="phraseForm">
           <div class="field">
-            <label for="phrase">Ton cri du cœur</label>
+            <label for="phrase">Ton cri du cœur (visible par les membres du club)</label>
             <input type="text" id="phrase" maxlength="150" placeholder="Ex : Encore du dev...">
             <div class="count"><span id="phraseCount">0</span>/150</div>
           </div>
@@ -417,7 +446,7 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" id="boardCard" hidden>
         <h2>Classement des écœurés</h2>
         <ol class="board" id="board"></ol>
         <p class="hint" id="boardHint" style="margin-top:10px"></p>
@@ -432,7 +461,7 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
 
     <!-- ======== ZONE CENTRALE ======== -->
     <div class="center">
-    <div class="maintabs" role="tablist">
+    <div class="maintabs" id="mainTabs" role="tablist" hidden>
       <button type="button" role="tab" id="tabGauge" aria-selected="true">Ma jauge</button>
       <button type="button" role="tab" id="tabNews" aria-selected="false">Actualités</button>
     </div>
@@ -465,6 +494,7 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
             <path class="c-hi" pathLength="1" d="M112 238 L138 256"/>
             <path class="c-hi" pathLength="1" d="M76 348 L104 362"/>
           </svg>
+          <div class="mq-layer" id="mqLayer"></div>
           <div class="garden" aria-hidden="true">
           <svg class="flower fl1" viewBox="0 0 40 90" style="--pc:#ffd23d" aria-hidden="true"><g class="sway"><path d="M20 90 C17 72 24 56 20 36" fill="none" stroke="#2f9e44" stroke-width="4" stroke-linecap="round"/><path d="M20 68 C8 66 5 56 7 51 C15 52 20 58 20 68Z" fill="#4cc760" stroke="#1a1030" stroke-width="2"/><path d="M21 60 C33 58 36 48 34 43 C26 44 21 50 21 60Z" fill="#4cc760" stroke="#1a1030" stroke-width="2"/><g class="petals" stroke="#1a1030" stroke-width="2"><circle cx="29" cy="26" r="6.5"/><circle cx="24.5" cy="33.8" r="6.5"/><circle cx="15.5" cy="33.8" r="6.5"/><circle cx="11" cy="26" r="6.5"/><circle cx="15.5" cy="18.2" r="6.5"/><circle cx="24.5" cy="18.2" r="6.5"/></g><circle cx="20" cy="26" r="6" fill="#ff9f1c" stroke="#1a1030" stroke-width="2"/></g></svg>
           <svg class="flower fl2" viewBox="0 0 40 90" style="--pc:#ffffff" aria-hidden="true"><g class="sway"><path d="M20 90 C17 72 24 56 20 36" fill="none" stroke="#2f9e44" stroke-width="4" stroke-linecap="round"/><path d="M20 68 C8 66 5 56 7 51 C15 52 20 58 20 68Z" fill="#4cc760" stroke="#1a1030" stroke-width="2"/><path d="M21 60 C33 58 36 48 34 43 C26 44 21 50 21 60Z" fill="#4cc760" stroke="#1a1030" stroke-width="2"/><g class="petals" stroke="#1a1030" stroke-width="2"><circle cx="29" cy="26" r="6.5"/><circle cx="24.5" cy="33.8" r="6.5"/><circle cx="15.5" cy="33.8" r="6.5"/><circle cx="11" cy="26" r="6.5"/><circle cx="15.5" cy="18.2" r="6.5"/><circle cx="24.5" cy="18.2" r="6.5"/></g><circle cx="20" cy="26" r="6" fill="#ff9f1c" stroke="#1a1030" stroke-width="2"/></g></svg>
@@ -525,7 +555,7 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
       <div class="card" id="newsComposer" hidden>
         <h2>Partager une actualité</h2>
         <div class="field">
-          <label for="newsText">Ta pensée du jour (visible par tout le monde)</label>
+          <label for="newsText">Ta pensée du jour (visible par les membres du club)</label>
           <textarea id="newsText" maxlength="500" placeholder="Ex : Quelqu'un a encore dit « c'est rien, c'est que du SQL »"></textarea>
           <div class="count"><span id="newsCount">0</span>/500</div>
         </div>
@@ -585,6 +615,124 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
       <button type="button" id="authCancel">Annuler</button>
     </div>
   </form>
+</dialog>
+
+<!-- ======== MODALE CLUBS : rejoindre / créer ======== -->
+<dialog id="clubDlg">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="ctabJoin" aria-selected="true">Rejoindre</button>
+    <button type="button" role="tab" id="ctabNew" aria-selected="false">Créer</button>
+  </div>
+  <form id="joinForm" novalidate>
+    <div class="field">
+      <label for="joinSlug">Nom du club (ou son lien d’invitation)</label>
+      <input type="text" id="joinSlug" maxlength="200" autocomplete="off" autocapitalize="none" placeholder="Ex : mmi">
+      <p class="hint" id="joinPreview" style="margin:6px 0 0"></p>
+    </div>
+    <div class="field" id="joinPassField">
+      <label for="joinPass">Mot de passe du club (s’il y en a un)</label>
+      <input type="password" id="joinPass" autocomplete="off">
+    </div>
+    <p class="err" id="joinErr" role="alert"></p>
+    <div class="row">
+      <button type="submit" class="primary" id="joinSubmit">Rejoindre</button>
+      <button type="button" id="joinCancel">Annuler</button>
+    </div>
+  </form>
+  <form id="newForm" novalidate hidden>
+    <div class="field">
+      <label for="newName">Nom du club</label>
+      <input type="text" id="newName" maxlength="40" autocomplete="off" placeholder="Ex : La team du lundi">
+    </div>
+    <div class="field">
+      <label for="newSlug">Nom dans le lien (3 à 30 lettres, chiffres ou tirets)</label>
+      <input type="text" id="newSlug" maxlength="30" autocomplete="off" autocapitalize="none" placeholder="Ex : team-du-lundi">
+      <p class="hint" id="newSlugHint" style="margin:6px 0 0">Deux clubs peuvent avoir le même nom, mais chaque lien doit être unique.</p>
+    </div>
+    <div class="field">
+      <label for="newPass">Mot de passe (facultatif)</label>
+      <input type="password" id="newPass" maxlength="64" autocomplete="new-password">
+      <p class="hint" style="margin:6px 0 0">Sans mot de passe, toute personne qui a le lien peut rejoindre. Tu peux créer 1 club par compte.</p>
+    </div>
+    <p class="err" id="newErr" role="alert"></p>
+    <div class="row">
+      <button type="submit" class="primary" id="newSubmit">Créer le club</button>
+      <button type="button" id="newCancel">Annuler</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ======== MODALE : GÉRER MON CLUB (propriétaire) ======== -->
+<dialog id="manageDlg" class="wide">
+  <h2 id="manageTitle">Gérer mon club</h2>
+  <div class="tabs wrap" role="tablist">
+    <button type="button" role="tab" id="mtabGen" aria-selected="true">Général</button>
+    <button type="button" role="tab" id="mtabMood" aria-selected="false">Phrases</button>
+    <button type="button" role="tab" id="mtabMem" aria-selected="false">Membres</button>
+    <button type="button" role="tab" id="mtabDel" aria-selected="false">Supprimer</button>
+  </div>
+
+  <section id="mpanGen">
+    <div class="field">
+      <label for="manName">Nom du club</label>
+      <input type="text" id="manName" maxlength="40" autocomplete="off">
+    </div>
+    <div class="row" style="margin-bottom:16px"><button type="button" class="primary small" id="manRename">Renommer</button></div>
+    <p class="hint" style="margin:0 0 4px">Lien d’invitation (il ne change pas quand tu renommes) :</p>
+    <p class="link-box" id="manLink"></p>
+    <div class="field">
+      <label for="manPass">Mot de passe du club</label>
+      <input type="password" id="manPass" maxlength="64" autocomplete="new-password" placeholder="Nouveau mot de passe (4 caractères minimum)">
+      <p class="hint" style="margin:6px 0 0">Sans mot de passe, toute personne qui a le lien peut rejoindre. Le mot de passe actuel n’est pas affichable : tu peux seulement en définir un nouveau.</p>
+    </div>
+    <div class="row" style="margin-bottom:6px">
+      <button type="button" class="primary small" id="manPassSave">Enregistrer le mot de passe</button>
+      <button type="button" class="small" id="manPassRemove">Retirer le mot de passe</button>
+    </div>
+  </section>
+
+  <section id="mpanMood" hidden>
+    <p class="hint" style="margin:0 0 10px">Phrase affichée sous la jauge pour chaque palier (140 caractères maximum). Laisse vide pour garder la phrase par défaut, visible en grisé.</p>
+    <div id="manMoods"></div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="primary small" id="manMoodSave">Enregistrer les phrases</button>
+      <button type="button" class="small" id="manMoodReset">Tout remettre par défaut</button>
+    </div>
+  </section>
+
+  <section id="mpanMem" hidden>
+    <p class="hint" style="margin:0 0 10px">Retirer un membre ne supprime pas ses messages (tu peux les retirer toi-même dans le fil). Dans un club ouvert, il pourra revenir avec le lien : mets un mot de passe pour l’en empêcher.</p>
+    <ul class="member-list" id="manMembers"></ul>
+  </section>
+
+  <section id="mpanDel" hidden>
+    <div class="danger-zone">
+      <p style="margin:0 0 8px"><strong>Supprimer le club est définitif.</strong> Les actualités, commentaires et classement du club disparaissent pour tout le monde. Le journal de chaque membre est conservé (il devient privé). Le lien redevient libre.</p>
+      <div class="field" style="margin:0 0 10px">
+        <label for="manDelConfirm">Pour confirmer, tape le nom du club :</label>
+        <input type="text" id="manDelConfirm" autocomplete="off">
+      </div>
+      <button type="button" class="danger" id="manDelete">Supprimer définitivement le club</button>
+    </div>
+  </section>
+
+  <p class="msg" id="manageMsg" role="status"></p>
+  <div class="row"><button type="button" id="manageClose">Fermer</button></div>
+</dialog>
+
+<!-- ======== MODALE : QUITTER UN CLUB ======== -->
+<dialog id="leaveDlg">
+  <h2>Quitter le club</h2>
+  <p id="leaveText"></p>
+  <div class="field">
+    <label class="check"><input type="checkbox" id="leaveErase"><span>Supprimer aussi mes actualités et mes commentaires dans ce club</span></label>
+    <p class="hint" style="margin:8px 0 0">Si tu ne coches pas, ils restent visibles des membres, mais tu ne pourras plus les supprimer toi-même (il faudrait écrire à l’éditeur).</p>
+  </div>
+  <p class="err" id="leaveErr" role="alert"></p>
+  <div class="row">
+    <button type="button" class="danger" id="leaveConfirm">Quitter le club</button>
+    <button type="button" id="leaveCancel">Annuler</button>
+  </div>
 </dialog>
 
 <!-- ======== MODALE MOT DE PASSE OUBLIÉ ======== -->
@@ -659,12 +807,38 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
   var user = null;              // utilisateur Supabase ou null (invité)
   var syncTimer = null;
 
+  /* ---------- clubs : état ---------- */
+  var SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  function validSlug(v){ return SLUG_RE.test(v) && v.length >= 3 && v.length <= 30; }
+  function normalizeSlug(v){                               // accepte « mmi » ou un lien complet …?club=mmi
+    v = String(v || "").trim();
+    try{ var q = new URL(v).searchParams.get("club"); if(q) v = q; }catch(e){}
+    return v.toLowerCase();
+  }
+  function slugify(v){
+    return String(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/ß/g, "ss")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30).replace(/-+$/, "");
+  }
+  function readInviteSlug(){
+    try{ var s0 = normalizeSlug(new URLSearchParams(window.location.search).get("club")); return validSlug(s0) ? s0 : ""; }catch(e){ return ""; }
+  }
+  var myProfile = null;          // ma ligne « profiles » (jauge privée = profile.level)
+  var myClubs = [];              // mes clubs : { id, slug, name, hasPassword, role, level, phrase }
+  var ctx = null;                // espace ouvert : { club } ; null = jauge perso (ou invité)
+  var ctxToken = 0;              // change à chaque changement d'espace (annule les chargements en retard)
+  var pendingPersist = null;     // niveau en attente d'enregistrement
+  var inviteInfo = null;         // aperçu du club d'un lien d'invitation
+  var pendingSlug = readInviteSlug();
+
   /* ---------- messages de la jauge ---------- */
-  var moods = [
+  // Phrases propres au club MMI. Les autres espaces (jauge perso, autres clubs) utilisent des phrases neutres
+  // en attendant les phrases personnalisables par club.
+  var MOODS_MMI = [
     [0,  "Zen total. Suspect… t'es vraiment allé en cours ?"],
     [15, "Petit pincement. Un ds surprise en marketing ..."],
-    [25, "J'ai cliqué sur le mauvais cliquet"],
-    [35, "Ça monte. Tremaine qui demande de travailler sans IA"],
+    [25, "J'ai des pensées noir de Figma"],
+    [35, "Ça monte. Plus le droit à l'IA en anglais..."],
     [45, "J'ai vu une affiche par IA, j'ai cru faire une crise cardiaque"],
     [55, "On reste positif dans le négatif, ok ..."],
     [65, "Un logo en SVG, un diapo en SVG, c'est quoi la suite ? "],
@@ -674,7 +848,34 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
     [100,"TROP-PLEIN. Le tube déborde. Il y a un audit en papier pour essuyer tout ça ???"],
     [101,"+∞ DÉGOÛT. Le tube se fissure. Plus aucune unité ne peut mesurer ça."]
   ];
+  var MOODS_GENERIC = [
+    [0,  "Zen total. Suspect… il ne s’est vraiment rien passé aujourd’hui ?"],
+    [15, "Petit pincement. Rien de grave, mais je l’ai noté."],
+    [25, "Une pensée qui revient de temps en temps. Genre toutes les cinq minutes."],
+    [35, "Ça monte. Je souris poliment, c’est déjà un exploit."],
+    [45, "Je viens de relire le même message trois fois. Trois."],
+    [55, "On reste positif dans le négatif, ok ..."],
+    [65, "Quelqu’un a dit « petite modification de dernière minute »."],
+    [75, "Mon sourire est officiellement en mode économie d’énergie."],
+    [85, "Quelqu’un vient de dire « c’est juste un petit truc »."],
+    [95, "Critique. Je commence à parler tout seul."],
+    [100,"TROP-PLEIN. Le tube déborde. Quelqu’un a un seau ?"],
+    [101,"+∞ DÉGOÛT. Le tube se fissure. Plus aucune unité ne peut mesurer ça."]
+  ];
+  var MOOD_TIER_LABELS = ["0 %", "15 %", "25 %", "35 %", "45 %", "55 %", "65 %", "75 %", "85 %", "95 %", "100 % (trop-plein)", "+∞"];
+  // Phrases de l'espace ouvert : celles du club si le fondateur en a écrit (une phrase vide = phrase par défaut).
+  function defaultMoods(slug){ return slug === "mmi" ? MOODS_MMI : MOODS_GENERIC; }
+  function currentMoods(){
+    var base = defaultMoods(ctx ? ctx.club.slug : "");
+    var custom = ctx && ctx.club.moods;
+    if(!Array.isArray(custom)) return base;
+    return base.map(function(b, i){
+      var t = typeof custom[i] === "string" ? custom[i].trim() : "";
+      return [b[0], t || b[1]];
+    });
+  }
   function moodFor(v){
+    var moods = currentMoods();
     var t = moods[0][1];
     for(var i=0;i<moods.length;i++){ if(v >= moods[i][0]) t = moods[i][1]; }
     return t;
@@ -719,22 +920,27 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
   }
 
   /* ---------- rendu de la jauge ---------- */
-  var shown = 0, raf;
-  function countTo(target){
-    cancelAnimationFrame(raf);
+  // Compteur animé. UNE seule animation à la fois (jeton) : sinon deux animations qui visent des valeurs
+  // différentes (ex. en passant de MMI à la jauge perso) se contredisent et figent un mauvais chiffre.
+  var shown = 0, countTimer = 0, countToken = 0;
+  function countTo(target, instant){
+    var tok = ++countToken;
+    clearTimeout(countTimer);
     if(target > 100){ shown = target; $("num").textContent = "+∞"; return; }
+    if(instant){ shown = target; $("num").textContent = target; return; }
     (function step(){
-      if(shown === target) return;
+      if(tok !== countToken) return;                       // une animation plus récente a pris le relais
+      if(shown === target){ $("num").textContent = target; return; }
       shown += shown < target ? 1 : -1;
       $("num").textContent = shown;
-      raf = requestAnimationFrame(function(){ setTimeout(step, 12); });
+      countTimer = setTimeout(step, 12);
     })();
   }
   // Couleur du liquide : lagon attirant jusqu'à 20 %, glisse vers le vert toxique à 40 %.
   var COOL  = { top:[138,245,228], bot:[53,198,216] };
   var SLIME = { top:[141,255,46],  bot:[79,196,0] };
   function mixRGB(a, b, t){ return "rgb(" + a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }).join(",") + ")"; }
-  function renderGauge(){
+  function renderGauge(instant){
     var lv = state.level, inf = lv > 100;
     var t = Math.max(0, Math.min(1, (Math.min(lv, 100) - 20) / 20));   // 0 jusqu'à 20 %, 1 à partir de 40 %
     $("tubeBox").style.setProperty("--liq-top", mixRGB(COOL.top, SLIME.top, t));
@@ -742,12 +948,13 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
     $("tubeBox").classList.toggle("bloom", lv <= 20);
     $("liquid").style.height = Math.min(lv, 100) + "%";
     $("mood").textContent = moodFor(lv);
-    countTo(lv);
+    countTo(lv, instant);
     $("score").classList.toggle("inf-on", inf);
     $("tubeBox").classList.toggle("shake", lv >= 100);
     $("tubeBox").classList.toggle("inf", inf);
     $("lab").classList.toggle("full", lv >= 100);
     $("lab").classList.toggle("inf", inf);
+    syncMosquitoes(lv);
   }
 
   /* ---------- bulles ---------- */
@@ -764,12 +971,120 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
     setTimeout(function(){ b.remove(); }, 6000);
   }, 650);
 
+  /* ---------- moustiques (45 à 85 %) : un clic les écrase ---------- */
+  // 1 moustique à partir de 45 %, 2 à 55 %, 3 à 65 %. Ils disparaissent à 85 % (plus de place dans le tube).
+  // Un moustique écrasé reste écrasé tant que la jauge reste dans la zone ; ils reviennent si elle en sort puis y rentre.
+  var MQ_FROM = 45, MQ_TO = 85, MQ_MAX = 3;
+  var MQ_SVG = '<svg viewBox="0 0 44 34" aria-hidden="true">'
+    + '<g transform="rotate(-28 19 12)"><ellipse class="mw" cx="19" cy="7" rx="10" ry="3.6" fill="#fff" fill-opacity=".85" stroke="#1a1030" stroke-width="1.3"/></g>'
+    + '<g transform="rotate(-8 24 12)"><ellipse class="mw b" cx="25" cy="7" rx="10" ry="3.6" fill="#fff" fill-opacity=".85" stroke="#1a1030" stroke-width="1.3"/></g>'
+    + '<path d="M17 17 L10 29 M21 18 L18 32 M26 18 L29 32 M29 17 L36 28" stroke="#1a1030" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="21" cy="14" rx="11" ry="4.6" fill="#4a3b5c" stroke="#1a1030" stroke-width="2"/>'
+    + '<path d="M16 10.2 V17.8 M21 9.6 V18.4 M26 10.2 V17.8" stroke="#fff" stroke-width="1.2" opacity=".7"/>'
+    + '<circle cx="33.5" cy="13" r="3.6" fill="#4a3b5c" stroke="#1a1030" stroke-width="2"/>'
+    + '<circle cx="34.6" cy="12" r="1" fill="#fff"/>'
+    + '<path d="M36.5 14.5 L43 19" stroke="#1a1030" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var MQ_SPLAT = '<svg viewBox="0 0 44 34" aria-hidden="true">'
+    + '<path d="M22 3 L26 11 L35 7 L31 16 L41 18 L31 22 L35 30 L25 26 L21 32 L17 25 L7 28 L12 20 L3 16 L13 14 L10 6 L18 11 Z" fill="#ff4b4b" stroke="#1a1030" stroke-width="2" stroke-linejoin="round"/>'
+    + '<ellipse cx="22" cy="17" rx="5" ry="3" fill="#4a3b5c" stroke="#1a1030" stroke-width="1.5"/>'
+    + '<path d="M14 17 L9 14 M30 17 L36 15 M20 22 L19 27 M25 12 L26 8" stroke="#1a1030" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  var mqList = [], mqKilled = 0, mqRaf = 0, mqLast = 0;
+  var mqCalm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function mqWanted(lv){ return (lv < MQ_FROM || lv >= MQ_TO) ? 0 : Math.min(MQ_MAX, 1 + Math.floor((lv - MQ_FROM) / 10)); }
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+
+  // Zone de vol = l'air au-dessus du liquide (on lit la hauteur réelle du liquide, qui monte en douceur).
+  function mqBounds(){
+    var layer = $("mqLayer"), W = layer.clientWidth || 140, H = layer.clientHeight || 430;
+    var air = H - $("liquid").clientHeight - 24 - 28;
+    return { minX: 4, maxX: Math.max(4, W - 34 - 4), minY: 4, maxY: Math.max(4, air) };
+  }
+  function mqPlace(m){
+    m.el.style.transform = "translate(" + m.x.toFixed(1) + "px," + m.y.toFixed(1) + "px)";
+    var dir = m.vx < -6 ? -1 : (m.vx > 6 ? 1 : m.dir);
+    if(dir !== m.dir){ m.dir = dir; m.inner.style.transform = "scaleX(" + dir + ")"; }
+  }
+  function mqDrop(m){
+    if(m.el.parentNode) m.el.parentNode.removeChild(m.el);
+    mqList = mqList.filter(function(x){ return x !== m; });
+  }
+  function mqSquash(m){
+    if(m.dead) return;
+    m.dead = true; mqKilled++;
+    m.el.removeAttribute("role"); m.el.removeAttribute("tabindex"); m.el.setAttribute("aria-hidden", "true");
+    m.inner.style.transform = "";
+    m.inner.innerHTML = MQ_SPLAT;
+    m.el.classList.add("splat");
+    setTimeout(function(){ mqDrop(m); }, 1100);
+  }
+  function mqSpawn(){
+    var wrap = el("div", "mq"), inner = el("div", "mq-in");
+    wrap.setAttribute("role", "button"); wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("aria-label", "Écraser le moustique");
+    inner.innerHTML = MQ_SVG; wrap.appendChild(inner);
+    var b = mqBounds();
+    var m = { el: wrap, inner: inner, x: rnd(b.minX, b.maxX), y: rnd(b.minY, b.maxY), vx: rnd(-40, 40), vy: rnd(-40, 40), tx: 0, ty: 0, t: 0, dir: 1, dead: false };
+    wrap.addEventListener("pointerdown", function(ev){ ev.preventDefault(); ev.stopPropagation(); mqSquash(m); });
+    wrap.addEventListener("keydown", function(ev){ if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); mqSquash(m); } });
+    $("mqLayer").appendChild(wrap);
+    mqList.push(m); mqPlace(m);
+    return m;
+  }
+  function mqStep(now){
+    mqRaf = 0;
+    if(!mqList.length || $("lab").hidden) return;           // relancé par syncMosquitoes()
+    var dt = Math.min(0.05, (now - (mqLast || now)) / 1000); mqLast = now;
+    var b = mqBounds();
+    mqList.forEach(function(m){
+      if(m.dead) return;
+      m.t -= dt;
+      if(m.t <= 0){ m.tx = rnd(b.minX, b.maxX); m.ty = rnd(b.minY, b.maxY); m.t = rnd(0.5, 1.7); }
+      m.vx += ((m.tx - m.x) * 3 + (Math.random() - .5) * 420) * dt;
+      m.vy += ((m.ty - m.y) * 3 + (Math.random() - .5) * 420) * dt;
+      var sp = Math.sqrt(m.vx * m.vx + m.vy * m.vy);
+      if(sp > 95){ m.vx *= 95 / sp; m.vy *= 95 / sp; }
+      m.x += m.vx * dt; m.y += m.vy * dt;
+      if(m.x < b.minX){ m.x = b.minX; m.vx = Math.abs(m.vx); } else if(m.x > b.maxX){ m.x = b.maxX; m.vx = -Math.abs(m.vx); }
+      if(m.y < b.minY){ m.y = b.minY; m.vy = Math.abs(m.vy); } else if(m.y > b.maxY){ m.y = b.maxY; m.vy = -Math.abs(m.vy); }
+      mqPlace(m);
+    });
+    mqRaf = requestAnimationFrame(mqStep);
+  }
+  function syncMosquitoes(lv){
+    if(lv < MQ_FROM || lv >= MQ_TO) mqKilled = 0;
+    var want = Math.max(0, mqWanted(lv) - mqKilled);
+    var alive = mqList.filter(function(m){ return !m.dead; });
+    while(alive.length > want){
+      var gone = alive.pop();
+      gone.dead = true; gone.el.classList.add("leave");
+      (function(g){ setTimeout(function(){ mqDrop(g); }, 450); })(gone);
+    }
+    while(alive.length < want){ alive.push(mqSpawn()); }
+    if(mqCalm){
+      var b = mqBounds();
+      alive.forEach(function(m){ m.x = Math.min(m.x, b.maxX); m.y = Math.min(m.y, b.maxY); mqPlace(m); });
+    } else if(alive.length && !mqRaf && !$("lab").hidden){
+      mqLast = 0; mqRaf = requestAnimationFrame(mqStep);
+    }
+  }
+
   /* ---------- journal + courbe ---------- */
   var SVGNS = "http://www.w3.org/2000/svg";
   function s(tag, attrs){
     var n = document.createElementNS(SVGNS, tag);
     for(var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
+  }
+  // Pseudos des membres de MES clubs. La vue « member_pseudos » n'expose que id + pseudo, et seulement ceux de mes
+  // co-membres ; tant que le script SQL de l'étape 3 n'est pas lancé, on retombe sur l'ancienne lecture de « profiles ».
+  async function fetchPseudos(ids){
+    var map = {};
+    if(!ids.length) return map;
+    var r = await sb.from("member_pseudos").select("id,pseudo").in("id", ids);
+    if(r.error) r = await sb.from("profiles").select("id,pseudo").in("id", ids);
+    (r.data || []).forEach(function(p){ map[p.id] = p.pseudo; });
+    return map;
   }
   function fmtDate(iso){
     try{
@@ -837,38 +1152,62 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
     });
   }
 
-  function renderAll(){ renderGauge(); renderChart(); renderHistory(); }
+  function renderAll(instant){ renderGauge(instant); renderChart(); renderHistory(); }
 
   /* ---------- actions sur la jauge ---------- */
+  // Enregistrement du niveau. Chaque écriture sait pour QUEL espace elle est (club ou jauge perso) et part dans une
+  // file : elles s'envoient toujours dans l'ordre, même si on change d'espace ou si le réseau est lent.
+  var persistChain = Promise.resolve();
+  function persistFor(club, level){
+    if(!user) return;
+    if(club) club.level = level; else if(myProfile) myProfile.level = level;
+    var target = club ? club.id : null;
+    if(pendingPersist && pendingPersist.club !== target) flushPersist();     // un autre espace attendait : on l'envoie d'abord
+    pendingPersist = { club: target, level: level };
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(flushPersist, 600);
+  }
   function persistLevel(){
     if(!user){ saveGuest(); return; }
+    persistFor(ctx ? ctx.club : null, state.level);
+  }
+  function flushPersist(){
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(async function(){
-      var r = await sb.from("profiles").update({ level: state.level, updated_at: new Date().toISOString() }).eq("id", user.id);
+    var p = pendingPersist; pendingPersist = null;
+    if(!p || !user) return persistChain;
+    var uid = user.id;
+    persistChain = persistChain.then(function(){ return writeLevel(p, uid); });
+    return persistChain;
+  }
+  async function writeLevel(p, uid){
+    try{
+      var now = new Date().toISOString();
+      var r = p.club
+        ? await sb.from("club_members").update({ level: p.level, updated_at: now }).eq("club_id", p.club).eq("user_id", uid)
+        : await sb.from("profiles").update({ level: p.level, updated_at: now }).eq("id", uid);
       if(r.error) say("Synchronisation impossible pour le moment.");
-      else loadBoard();
-    }, 600);
+      else if(p.club && ctx && ctx.club.id === p.club) loadBoard();
+    }catch(e){ say("Synchronisation impossible pour le moment."); }
   }
   function changeLevel(d){ state.level = applyDelta(state.level, d); renderGauge(); persistLevel(); }
 
   async function addEntry(text, delta, target){
-    var before = state.level;
+    var myCtx = ctx, club = myCtx ? myCtx.club : null, myState = state;     // l'espace où la note est écrite
+    var before = myState.level;
     var after = (typeof target === "number") ? target : applyDelta(before, delta);
     var entry = { text: text, delta: after - before, level: after, created_at: new Date().toISOString() };
     if(user){
-      var r = await sb.from("entries").insert({ text: entry.text, delta: entry.delta, level: entry.level, created_at: entry.created_at }).select().single();
+      var r = await sb.from("entries").insert({ text: entry.text, delta: entry.delta, level: entry.level, created_at: entry.created_at, club_id: club ? club.id : null }).select().single();
       if(r.error){ say("Impossible d’enregistrer la note. Réessaie."); return false; }
       entry.id = r.data.id;
-      state.level = after;
-      state.entries.push(entry);
-      persistLevel();
+      persistFor(club, after);                 // enregistré pour le BON espace, même si on en a changé pendant l'attente
     } else {
       entry.id = Date.now() + "-" + Math.random().toString(36).slice(2, 6);
-      state.level = after;
-      state.entries.push(entry);
-      saveGuest();
     }
-    renderAll();
+    myState.level = after;
+    myState.entries.push(entry);
+    if(!user) saveGuest();
+    if(state === myState) renderAll();         // on n'affiche que si on est toujours dans le même espace
     return true;
   }
 
@@ -920,15 +1259,8 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
     if(e.key === "ArrowDown" || e.key === "-") changeLevel(-1);
   });
 
-  /* ---------- classement ---------- */
-  var DEMO = [
-    { pseudo:"Léa_UX", level:97, phrase:"Mon prof veut « un peu plus de wow »." },
-    { pseudo:"Kevin.png", level:81, phrase:"Encore un rendu pour minuit." },
-    { pseudo:"PapyrusLover", level:64, phrase:"Je ne regarderai plus jamais un dégradé." },
-    { pseudo:"Sam", level:33, phrase:"" }
-  ];
-
-  function renderBoard(rows, demo, msg){
+  /* ---------- classement (du club ouvert) ---------- */
+  function renderBoard(rows, msg){
     var ol = $("board");
     ol.replaceChildren();
     if(msg){ ol.appendChild(el("li", "board-note", msg)); }
@@ -942,17 +1274,21 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
       li.appendChild(el("div", "phrase", r.phrase || ""));
       ol.appendChild(li);
     });
-    $("boardHint").textContent = demo
-      ? "Exemples fictifs : le vrai classement s’active une fois Supabase configuré (voir README)."
-      : (rows.length ? "Top 20 des plus écœurés, mis à jour toutes les 30 secondes." : "");
+    $("boardHint").textContent = rows.length ? "Top 20 des plus écœurés du club, mis à jour toutes les 30 secondes." : "";
   }
 
   async function loadBoard(){
-    if(!sb){ renderBoard(DEMO, true); return; }
-    var r = await sb.from("profiles").select("id,pseudo,phrase,level")
+    if(!sb || !user || !ctx) return;
+    var club = ctx.club, tok = ctxToken;
+    var r = await sb.from("club_members").select("user_id,level,phrase,updated_at").eq("club_id", club.id)
       .order("level", { ascending:false }).order("updated_at", { ascending:false }).limit(20);
-    if(r.error){ renderBoard([], false, "Classement indisponible pour le moment."); return; }
-    renderBoard(r.data, false, r.data.length ? "" : "Personne n’est encore écœuré. Sois le premier.");
+    if(tok !== ctxToken) return;
+    if(r.error){ renderBoard([], "Classement indisponible pour le moment."); return; }
+    var ids = r.data.map(function(x){ return x.user_id; }), names = {};
+    names = await fetchPseudos(ids);
+    if(tok !== ctxToken) return;
+    var rows = r.data.map(function(x){ return { id: x.user_id, pseudo: names[x.user_id] || "Anonyme", level: x.level, phrase: x.phrase }; });
+    renderBoard(rows, rows.length ? "" : "Personne n’est encore écœuré. Sois le premier.");
   }
   setInterval(function(){ if(!document.hidden) loadBoard(); }, 30000);
 
@@ -965,12 +1301,12 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
   }
   function newsVisible(){ return !$("newsView").hidden; }
   function showTab(name){
-    var news = name === "news";
+    var news = name === "news" && !!(user && ctx);
     $("lab").hidden = news;
     $("newsView").hidden = !news;
     $("tabGauge").setAttribute("aria-selected", String(!news));
     $("tabNews").setAttribute("aria-selected", String(news));
-    if(news) loadNews();
+    if(news) loadNews(); else syncMosquitoes(state.level);
   }
   $("tabGauge").addEventListener("click", function(){ showTab("gauge"); });
   $("tabNews").addEventListener("click", function(){ showTab("news"); });
@@ -987,9 +1323,9 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
       top.appendChild(el("span", "f-name", (r.profiles && r.profiles.pseudo) || "Anonyme"));
       top.appendChild(el("span", "", fmtDate(r.created_at)));
       top.appendChild(el("span", "grow"));
-      if(mine){
-        var del = el("button", "small", "Supprimer");
-        del.setAttribute("aria-label", "Supprimer cette actualité");
+      if(mine || isOwner()){
+        var del = el("button", "small", mine ? "Supprimer" : "Retirer");
+        del.setAttribute("aria-label", mine ? "Supprimer cette actualité" : "Retirer cette actualité (modération)");
         del.addEventListener("click", function(){ deleteNews(r.id); });
         top.appendChild(del);
       }
@@ -1001,19 +1337,23 @@ footer{margin-top:30px;font-size:.9rem;font-weight:700;transform:rotate(-1deg)}
         top.appendChild(rep);
       }
       li.appendChild(el("p", "f-text", r.text));
-      if(likesAvailable){
+      var cm = commentsAvailable ? commentsBlock(r, mine) : null;
+      if(likesAvailable || cm){
         var lr = el("div", "like-row");
-        lr.appendChild(likeButton(r));
+        if(likesAvailable) lr.appendChild(likeButton(r));
+        if(cm) lr.appendChild(cm.toggle);
         li.appendChild(lr);
       }
+      if(cm) li.appendChild(cm.panel);
       ul.appendChild(li);
     });
     $("newsMore").hidden = !more;
   }
 
   var likesAvailable = true, myLikes = {};
+  var commentsAvailable = true, openComments = {}, commentDrafts = {}, COMMENT_PAGE = 30;
   function newsQuery(cols){
-    return sb.from("posts").select(cols).order("created_at", { ascending:false }).range(0, newsLimit);   // newsLimit + 1 lignes
+    return sb.from("posts").select(cols).eq("club_id", ctx.club.id).order("created_at", { ascending:false }).range(0, newsLimit);   // newsLimit + 1 lignes
   }
 
 
@@ -1024,10 +1364,18 @@ async function loadNews(){
     renderNews([], false, "Les actualités s’activeront une fois Supabase configuré.");
     return;
   }
+  if(!user || !ctx) return;                  // les actualités n'existent que dans un club
+  var tok = ctxToken;
 
   // 1. Récupérer les publications, sans jointure profiles
-  var r = await newsQuery("id,user_id,text,created_at,like_count");
+  var r = await newsQuery("id,user_id,text,created_at,like_count,comment_count");
+  commentsAvailable = !r.error;
   likesAvailable = !r.error;
+
+  if(r.error){
+    r = await newsQuery("id,user_id,text,created_at,like_count");
+    likesAvailable = !r.error;
+  }
 
   if(r.error){
     r = await newsQuery("id,user_id,text,created_at");
@@ -1045,29 +1393,8 @@ async function loadNews(){
 
   // 2. Récupérer les pseudos séparément
   var userIds = [...new Set(rows.map(function(x){ return x.user_id; }).filter(Boolean))];
-
-  if(userIds.length){
-    var profilesResult = await sb
-      .from("profiles")
-      .select("id,pseudo")
-      .in("id", userIds);
-
-    if(profilesResult.error){
-      console.error("Erreur récupération des pseudos :", profilesResult.error);
-    } else {
-      var profilesById = {};
-
-      (profilesResult.data || []).forEach(function(profile){
-        profilesById[profile.id] = profile.pseudo;
-      });
-
-      rows.forEach(function(post){
-        post.profiles = {
-          pseudo: profilesById[post.user_id] || "Anonyme"
-        };
-      });
-    }
-  }
+  var pseudoMap = await fetchPseudos(userIds);
+  rows.forEach(function(post){ post.profiles = { pseudo: pseudoMap[post.user_id] || "Anonyme" }; });
 
   // 3. Récupérer les likes
   myLikes = {};
@@ -1085,7 +1412,8 @@ async function loadNews(){
     }
   }
 
-  // 4. Afficher les actualités
+  // 4. Afficher les actualités (sauf si on a changé d'espace entre-temps)
+  if(tok !== ctxToken) return;
   renderNews(rows, more);
 }
 
@@ -1094,9 +1422,156 @@ async function loadNews(){
 
 
   
+  /* ---------- commentaires (repliés sous chaque actualité) ---------- */
+  // Petit bouton « 💬 N » à côté du like ; le panneau n'apparaît (sous la ligne) qu'au clic.
+  function cmtLabel(btn, n){
+    btn._n = n;
+    btn.textContent = "💬 " + n;
+    btn.setAttribute("aria-label", (btn.getAttribute("aria-expanded") === "true" ? "Masquer" : "Afficher") + " les commentaires (" + n + ")");
+  }
+
+  function commentsBlock(post, mine){
+    var tg = el("button", "like cmt-toggle");
+    tg.type = "button";
+    tg.setAttribute("aria-expanded", "false");
+    var panel = el("div", "comments");
+    panel.id = "cm-" + post.id;
+    panel.hidden = true;
+    tg.setAttribute("aria-controls", panel.id);
+    cmtLabel(tg, post.comment_count || 0);
+
+    var list = el("div", "c-list");
+    var form = commentForm(post, mine, list, tg);
+    panel.appendChild(list); panel.appendChild(form);
+
+    var started = false, limit = COMMENT_PAGE;
+    function setOpen(open){
+      panel.hidden = !open;
+      tg.setAttribute("aria-expanded", String(open));
+      cmtLabel(tg, tg._n);
+      if(open){
+        openComments[post.id] = true;
+        if(!started){ started = true; loadComments(post, mine, list, tg, limit); }
+      } else { delete openComments[post.id]; started = false; }
+    }
+    tg.addEventListener("click", function(){ setOpen(panel.hidden); });
+    if(openComments[post.id]) setOpen(true);                 // reste ouvert après un rafraîchissement du fil
+    return { toggle: tg, panel: panel };
+  }
+
+  async function loadComments(post, mine, list, sum, limit){
+    var r = await sb.from("post_comments").select("id,user_id,text,created_at")
+      .eq("post_id", post.id).order("created_at", { ascending:true }).range(0, limit);   // limit + 1 lignes
+    list.replaceChildren();
+    if(r.error){ list.appendChild(el("p", "c-note", "Commentaires indisponibles pour le moment.")); return; }
+    var rows = r.data || [], more = rows.length > limit;
+    if(more) rows = rows.slice(0, limit);
+    if(!more){ post.comment_count = rows.length; cmtLabel(sum, rows.length); }
+
+    var names = {};
+    var ids = [...new Set(rows.map(function(x){ return x.user_id; }))];
+    names = await fetchPseudos(ids);
+
+    if(!rows.length) list.appendChild(el("p", "c-note", mine ? "Personne n’a encore commenté ton actualité." : "Aucun commentaire pour l’instant."));
+    rows.forEach(function(c){
+      var own = !!(user && c.user_id === user.id);
+      var item = el("div", "c-item" + (own ? " mine" : ""));
+      var top = el("div", "f-top");
+      top.appendChild(el("span", "f-name", names[c.user_id] || "Anonyme"));
+      if(c.user_id === post.user_id) top.appendChild(el("span", "c-author", "auteur"));
+      top.appendChild(el("span", "", fmtDate(c.created_at)));
+      top.appendChild(el("span", "grow"));
+      if(own || isOwner()){
+        var del = el("button", "small", own ? "Supprimer" : "Retirer");
+        del.setAttribute("aria-label", own ? "Supprimer ce commentaire" : "Retirer ce commentaire (modération)");
+        del.addEventListener("click", function(){ deleteComment(c, post, mine, list, sum, limit); });
+        top.appendChild(del);
+      } else if(window.SITE && SITE.email){
+        var rep = el("a", "small-link", "Signaler");
+        rep.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Signalement d'un commentaire")
+          + "&body=" + encodeURIComponent("Bonjour,\n\nJe signale le commentaire suivant :\n- Auteur : " + (names[c.user_id] || "?") + "\n- Date : " + fmtDate(c.created_at) + "\n- Extrait : " + String(c.text).slice(0, 120) + "\n\nMotif (contenu illicite, harcèlement, données personnelles, autre) :\n\nJe confirme que ce signalement est fait de bonne foi et que les informations ci-dessus sont exactes.\n\nNom et e-mail :");
+        top.appendChild(rep);
+      }
+      item.appendChild(top);
+      item.appendChild(el("p", "c-text", c.text));
+      list.appendChild(item);
+    });
+    if(more){
+      var mb = el("button", "small", "Voir les commentaires suivants");
+      mb.addEventListener("click", function(){ loadComments(post, mine, list, sum, limit + COMMENT_PAGE); });
+      list.appendChild(mb);
+    }
+    list._limit = limit;
+  }
+
+  async function deleteComment(c, post, mine, list, sum, limit){
+    if(!confirm("Supprimer ce commentaire ?")) return;
+    var r = await sb.from("post_comments").delete().eq("id", c.id);
+    if(r.error){ sayNews("Suppression impossible."); return; }
+    post.comment_count = Math.max(0, (post.comment_count || 0) - 1);
+    cmtLabel(sum, post.comment_count);
+    loadComments(post, mine, list, sum, list._limit || limit);
+  }
+
+  // Zone « écrire un commentaire » : invité → invitation à se connecter ; auteur du post → pas de commentaire.
+  function commentForm(post, mine, list, sum){
+    var box = el("div", "c-form");
+    if(!user){
+      var p = el("p", "c-note", "");
+      var lb = el("button", "linkbtn", "Connecte-toi");
+      lb.type = "button";
+      lb.addEventListener("click", function(){ $("btnLogin").click(); });
+      p.appendChild(lb); p.appendChild(document.createTextNode(" pour commenter."));
+      box.appendChild(p); return box;
+    }
+    var ta = el("textarea"); ta.maxLength = 500; ta.rows = 2;
+    ta.placeholder = mine ? "Réponds à tes lecteurs (500 caractères max)" : "Ta réponse (500 caractères max)";
+    ta.setAttribute("aria-label", "Écrire un commentaire");
+    ta.value = commentDrafts[post.id] || "";
+    var count = el("div", "count", ta.value.length + "/500");
+    ta.addEventListener("input", function(){ commentDrafts[post.id] = ta.value; count.textContent = ta.value.length + "/500"; });
+    var msg = el("p", "status", ""); msg.setAttribute("role", "status"); msg.style.margin = "6px 0 0";
+    var msgTimer;
+    function say2(t){ msg.textContent = t || ""; clearTimeout(msgTimer); if(t) msgTimer = setTimeout(function(){ msg.textContent = ""; }, 5000); }
+
+    var btn = el("button", "primary small", "Commenter");
+    btn.type = "button";
+    btn.addEventListener("click", async function(){
+      var text = ta.value.trim().slice(0, 500);
+      if(!text){ say2("Écris quelque chose avant de commenter."); return; }
+      btn.disabled = true;
+      try{
+        var r = await sb.from("post_comments").insert({ post_id: post.id, text: text });
+        if(r.error){
+          var m = String(r.error.message || "");
+          say2(m.indexOf("too_fast") > -1 ? "Doucement : patiente quelques secondes."
+             : (m.indexOf("post_not_found") > -1 || r.error.code === "23503") ? "Cette actualité n’existe plus."
+             : "Impossible de commenter pour le moment.");
+          return;
+        }
+        ta.value = ""; delete commentDrafts[post.id]; count.textContent = "0/500";
+        post.comment_count = (post.comment_count || 0) + 1;
+        cmtLabel(sum, post.comment_count);
+        await loadComments(post, mine, list, sum, Math.min(200, Math.max(list._limit || COMMENT_PAGE, post.comment_count)));
+      } finally { btn.disabled = false; }
+    });
+    var actions = el("div", "c-actions");
+    actions.appendChild(btn); actions.appendChild(count);
+    box.appendChild(ta); box.appendChild(actions); box.appendChild(msg);
+    return box;
+  }
+
   /* ---------- likes ---------- */
   function likeButton(r){
     var liked = !!myLikes[r.id], count = r.like_count || 0;
+    if(user && r.user_id === user.id){                      // ta propre actualité : on voit le compteur, on ne peut pas aimer
+      var st = el("span", "like static");
+      st.setAttribute("aria-label", count + " like" + (count > 1 ? "s" : "") + " sur ton actualité");
+      st.title = "Tu ne peux pas aimer ta propre actualité";
+      st.appendChild(el("span", "heart", "♥"));
+      st.appendChild(el("span", "", String(count)));
+      return st;
+    }
     var b = el("button", "like");
     b.type = "button";
     b.setAttribute("aria-pressed", String(liked));
@@ -1109,6 +1584,7 @@ async function loadNews(){
   }
   async function toggleLike(r, b){
     if(!user){ $("btnLogin").click(); return; }          // invité : on ouvre la connexion
+    if(r.user_id === user.id) return;                    // pas de like sur sa propre actualité
     var had = !!myLikes[r.id];
     b.disabled = true;
     var res = had
@@ -1134,12 +1610,12 @@ async function loadNews(){
 
   $("newsText").addEventListener("input", function(){ $("newsCount").textContent = $("newsText").value.length; });
   $("newsPublish").addEventListener("click", async function(){
-    if(!user) return;
+    if(!user || !ctx) return;
     var text = $("newsText").value.trim().slice(0, 500);
     if(!text){ sayNews("Écris quelque chose avant de publier."); return; }
     var btn = $("newsPublish"); btn.disabled = true;
     try{
-      var r = await sb.from("posts").insert({ text: text });
+      var r = await sb.from("posts").insert({ text: text, club_id: ctx.club.id });
       if(r.error){
         sayNews(r.error.code === "42501" ? "Tu publies trop vite : patiente une vingtaine de secondes."
               : r.error.code === "23503" ? "Ton profil n’est pas prêt : déconnecte-toi puis reconnecte-toi."
@@ -1147,23 +1623,28 @@ async function loadNews(){
         return;
       }
       $("newsText").value = ""; $("newsCount").textContent = 0;
-      sayNews("Publié. Tout le monde peut le lire.");
+      sayNews("Publié. Les membres du club peuvent le lire.");
       newsLimit = NEWS_PAGE;
       loadNews();
     } finally { btn.disabled = false; }
   });
   $("newsMore").addEventListener("click", function(){ newsLimit += NEWS_PAGE; loadNews(); });
   $("newsRefresh").addEventListener("click", function(){ loadNews(); });
-  setInterval(function(){ if(!document.hidden && newsVisible()) loadNews(); }, 60000);
+  setInterval(function(){
+    var ae = document.activeElement;
+    var typing = !!(ae && ae.tagName === "TEXTAREA" && $("newsList").contains(ae));   // on n'efface pas un commentaire en cours d'écriture
+    if(!document.hidden && newsVisible() && !typing) loadNews();
+  }, 60000);
 
-  /* ---------- phrase d'accroche ---------- */
+  /* ---------- phrase d'accroche (propre à chaque club) ---------- */
   $("phrase").addEventListener("input", function(){ $("phraseCount").textContent = $("phrase").value.length; });
   $("phraseSave").addEventListener("click", async function(){
-    if(!user) return;
+    if(!user || !ctx) return;
     var phrase = $("phrase").value.trim().slice(0, 150);
-    var r = await sb.from("profiles").update({ phrase: phrase, updated_at: new Date().toISOString() }).eq("id", user.id);
+    var r = await sb.from("club_members").update({ phrase: phrase, updated_at: new Date().toISOString() })
+      .eq("club_id", ctx.club.id).eq("user_id", user.id);
     if(r.error) say("Impossible d’enregistrer ta phrase.");
-    else { say("Phrase publiée au classement."); loadBoard(); }
+    else { ctx.club.phrase = phrase; say("Phrase publiée au classement."); loadBoard(); }
   });
 
   /* ---------- connexion / inscription ---------- */
@@ -1208,8 +1689,13 @@ async function loadNews(){
     try{
       if(signupMode){
         if(pseudo.length < 2 || pseudo.length > 20){ err.textContent = "Choisis un pseudo de 2 à 20 caractères."; return; }
-        var chk = await sb.from("profiles").select("id", { count:"exact", head:true }).ilike("pseudo", pseudo);
-        if(!chk.error && chk.count > 0){ err.textContent = "Ce pseudo est déjà pris."; return; }
+        var av = await sb.rpc("pseudo_available", { p_pseudo: pseudo });
+        if(!av.error){
+          if(av.data === false){ err.textContent = "Ce pseudo est déjà pris."; return; }
+        } else {                                              // fonction pas encore installée : ancienne méthode
+          var chk = await sb.from("profiles").select("id", { count:"exact", head:true }).ilike("pseudo", pseudo);
+          if(!chk.error && chk.count > 0){ err.textContent = "Ce pseudo est déjà pris."; return; }
+        }
         if(!$("consent").checked){ err.textContent = "Coche la case : tu confirmes avoir 15 ans ou plus et accepter la politique de confidentialité et les CGU."; return; }
         var r = await sb.auth.signUp({ email: email, password: pass, options: {
           data: { pseudo: pseudo, consent_at: new Date().toISOString(), consent_version: (window.SITE && SITE.version) || "", age_min_confirmed: true }
@@ -1305,13 +1791,419 @@ if(r.error || !r.data || !r.data.success){
     } finally { btn.disabled = false; }
   });
 
+  /* ---------- espaces : jauge perso / clubs ---------- */
+  function inviteLink(slug){ return window.location.origin + window.location.pathname + "?club=" + slug; }
+
+  function renderClubSelect(){
+    var sel = $("clubSelect");
+    sel.replaceChildren();
+    var o = el("option", "", "🔒 Ma jauge perso"); o.value = ""; sel.appendChild(o);
+    myClubs.forEach(function(c){ var x = el("option", "", c.name); x.value = c.id; sel.appendChild(x); });
+    var n = el("option", "", "＋ Rejoindre ou créer un club…"); n.value = "__new"; sel.appendChild(n);
+    sel.value = ctx ? ctx.club.id : "";
+  }
+
+  // Affiche / masque les blocs selon l'espace : invité, jauge perso (limitée) ou club (complet).
+  function applyContextUI(){
+    var inClub = !!(user && ctx);
+    $("layout").classList.toggle("solo", !inClub);
+    $("clubBar").hidden = !user;
+    $("mainTabs").hidden = !inClub;
+    $("clubPitch").hidden = inClub;
+    $("clubInfo").hidden = !inClub;
+    $("profileCard").hidden = !inClub;
+    $("boardCard").hidden = !inClub;
+    $("profilCard").hidden = !user;
+    $("newsComposer").hidden = !inClub;
+    $("newsGuest").hidden = true;
+
+    $("pitchGuestBtns").hidden = !!user;
+    $("pitchBtns").hidden = !user;
+    $("pitchText").textContent = user
+      ? "Ta jauge perso est privée : personne ne la voit. Entre dans un club pour te comparer aux autres, publier des actualités et commenter."
+      : "Connecte-toi pour rejoindre ou créer un club. Ta jauge actuelle sera reprise comme jauge perso.";
+    var inv = $("pitchInvite");
+    if(inviteInfo){
+      inv.hidden = false;
+      inv.textContent = "Tu es invité à rejoindre « " + inviteInfo.name + " »" + (inviteInfo.hasPassword ? " (mot de passe requis)." : ".");
+    } else { inv.hidden = true; }
+
+    var title = inClub ? "Mon dégoût de " + ctx.club.name : "Mon dégoût";
+    $("siteTitle").textContent = title; document.title = title;
+
+    if(inClub){
+      $("clubName").textContent = ctx.club.name;
+      $("clubMeta").textContent = (ctx.club.role === "owner" ? "Tu es le propriétaire de ce club. " : "")
+        + (ctx.club.hasPassword ? "Ce club demande un mot de passe pour être rejoint." : "Ce club est ouvert : le lien suffit pour le rejoindre.");
+      $("clubMsg").textContent = "";
+    } else if(newsVisible()){ showTab("gauge"); }
+    $("clubManage").hidden = !isOwner();
+    renderClubSelect();
+  }
+
+  async function loadMyClubs(){
+    var m = await sb.from("club_members").select("club_id,role,level,phrase,joined_at").eq("user_id", user.id).order("joined_at", { ascending:true });
+    if(m.error) return;                        // erreur passagère : on garde la liste actuelle
+    var ids = m.data.map(function(x){ return x.club_id; }), info = {};
+    if(ids.length){
+      var c = await sb.from("clubs").select("id,slug,name,has_password,moods").in("id", ids);
+      if(c.error) c = await sb.from("clubs").select("id,slug,name,has_password").in("id", ids);   // avant l'étape 3 SQL : pas de colonne « moods »
+      if(c.error) return;
+      (c.data || []).forEach(function(x){ info[x.id] = x; });
+    }
+    var known = {}; myClubs.forEach(function(x){ known[x.id] = x; });
+    myClubs = m.data.filter(function(x){ return info[x.club_id]; }).map(function(x){
+      var i = info[x.club_id], o = known[x.club_id];
+      if(o){                                   // on GARDE l'objet existant : son niveau local est le plus récent
+        o.slug = i.slug; o.name = i.name; o.hasPassword = !!i.has_password; o.role = x.role; o.moods = i.moods || null;
+        return o;
+      }
+      return { id: x.club_id, slug: i.slug, name: i.name, hasPassword: !!i.has_password, role: x.role, level: clamp(x.level), phrase: x.phrase || "", moods: i.moods || null };
+    });
+  }
+
+  // Ouvre un espace (un club, ou null = jauge perso).
+  // IMPORTANT : le changement d'espace est SYNCHRONE (aucun « await » avant) : sinon le menu peut afficher un club
+  // pendant que le site agit encore sur l'autre, et deux changements rapprochés se croisent.
+  async function setContext(club){
+    var tok = ++ctxToken;
+    flushPersist();                            // en arrière-plan : le niveau de l'ancien espace est déjà capturé
+    ctx = club ? { club: club } : null;
+    newsLimit = NEWS_PAGE; openComments = {}; commentDrafts = {};
+    if(!user){
+      state = loadGuest();
+    } else if(club){
+      state = { level: club.level, entries: [] };
+      if(myProfile && myProfile.last_club_id !== club.id){       // le dernier club ouvert est retenu sur le compte
+        myProfile.last_club_id = club.id;
+        sb.from("profiles").update({ last_club_id: club.id }).eq("id", user.id).then(function(){}, function(){});
+      }
+    } else {
+      state = { level: myProfile ? clamp(myProfile.level) : 0, entries: [] };
+    }
+    applyContextUI();
+    renderAll(true);                   // changement d'espace : on affiche tout de suite le bon chiffre
+    if(!user) return;
+    var q = sb.from("entries").select("id,text,delta,level,created_at").order("created_at", { ascending:true }).limit(500);
+    var er = await (club ? q.eq("club_id", club.id) : q.is("club_id", null));
+    if(tok !== ctxToken) return;
+    state.entries = er.data || [];
+    renderChart(); renderHistory();
+    if(club){
+      $("phrase").value = club.phrase || ""; $("phraseCount").textContent = $("phrase").value.length;
+      loadBoard();
+      if(newsVisible()) loadNews();
+    }
+  }
+
+  async function enterClub(slug){
+    await loadMyClubs();
+    var c = myClubs.find(function(x){ return x.slug === slug; });
+    if(c) await setContext(c);
+  }
+
+  $("clubSelect").addEventListener("change", function(){
+    var v = this.value;
+    if(v === "__new"){ this.value = ctx ? ctx.club.id : ""; openClubDlg("join"); return; }
+    var c = myClubs.find(function(x){ return x.id === v; });
+    setContext(c || null);
+  });
+  $("pitchLogin").addEventListener("click", function(){ $("btnLogin").click(); });
+  $("pitchJoin").addEventListener("click", function(){ openClubDlg("join"); });
+  $("pitchCreate").addEventListener("click", function(){ openClubDlg("new"); });
+
+  $("clubCopy").addEventListener("click", async function(){
+    if(!ctx) return;
+    var link = inviteLink(ctx.club.slug);
+    try{ await navigator.clipboard.writeText(link); $("clubMsg").textContent = "Lien copié : " + link; }
+    catch(e){ window.prompt("Copie ce lien d’invitation :", link); }
+  });
+  var ldlg = $("leaveDlg");
+  $("clubLeave").addEventListener("click", function(){
+    if(!ctx) return;
+    var c = ctx.club;
+    $("leaveText").textContent = "Quitter « " + c.name + " » ? Tu perdras ton niveau dans ce club (ton journal est conservé)."
+      + (c.role === "owner" ? " Le club sera confié au membre le plus ancien (ou supprimé s’il est vide)." : "");
+    $("leaveErase").checked = false; $("leaveErr").textContent = "";
+    ldlg.showModal();
+  });
+  $("leaveCancel").addEventListener("click", function(){ ldlg.close(); });
+  $("leaveConfirm").addEventListener("click", async function(){
+    if(!ctx) return;
+    var c = ctx.club, btn = $("leaveConfirm");
+    btn.disabled = true;
+    try{
+      var erase = $("leaveErase").checked;
+      var r = await sb.rpc(erase ? "leave_club_erase" : "leave_club", { p_club_id: c.id });
+      if(r.error || (r.data !== "ok" && r.data !== "not_member")){ $("leaveErr").textContent = "Impossible de quitter le club pour le moment."; return; }
+      ldlg.close();
+      await loadMyClubs();
+      await setContext(myClubs[0] || null);
+    } finally { btn.disabled = false; }
+  });
+
+  /* ---------- rejoindre / créer un club ---------- */
+  var cdlg = $("clubDlg"), slugTouched = false, previewTimer = 0;
+  var JOIN_ERR = {
+    club_not_found: "Ce club n’existe pas. Vérifie le nom ou le lien.",
+    wrong_password: "Mot de passe incorrect.",
+    too_many_attempts: "Trop d’essais. Réessaie dans 10 minutes.",
+    join_limit: "Tu as déjà rejoint 3 clubs (le maximum).",
+    no_profile: "Ton profil n’est pas prêt : déconnecte-toi puis reconnecte-toi.",
+    not_authenticated: "Connecte-toi d’abord."
+  };
+  var NEW_ERR = {
+    invalid_name: "Le nom doit faire entre 2 et 40 caractères.",
+    invalid_slug: "Le nom dans le lien doit faire 3 à 30 caractères : lettres, chiffres et tirets.",
+    invalid_password: "Le mot de passe doit faire entre 4 et 64 caractères (ou reste vide).",
+    slug_taken: "Ce lien est déjà pris : choisis-en un autre (deux clubs peuvent avoir le même nom, pas le même lien).",
+    create_limit: "Tu as déjà créé un club (1 maximum par compte).",
+    join_limit: "Tu as déjà rejoint 3 clubs (le maximum).",
+    no_profile: "Ton profil n’est pas prêt : déconnecte-toi puis reconnecte-toi.",
+    not_authenticated: "Connecte-toi d’abord."
+  };
+
+  function setClubTab(mode){
+    $("ctabJoin").setAttribute("aria-selected", String(mode === "join"));
+    $("ctabNew").setAttribute("aria-selected", String(mode === "new"));
+    $("joinForm").hidden = mode !== "join";
+    $("newForm").hidden = mode !== "new";
+    $("joinErr").textContent = ""; $("newErr").textContent = "";
+  }
+  function openClubDlg(mode, slug){
+    if(!user){ $("btnLogin").click(); return; }
+    setClubTab(mode);
+    $("joinSlug").value = slug || ""; $("joinPass").value = "";
+    $("newName").value = ""; $("newSlug").value = ""; $("newPass").value = "";
+    $("joinPassField").hidden = false; $("joinPreview").textContent = "";
+    slugTouched = false; $("newSlugHint").textContent = SLUG_HINT;
+    if(slug) updateJoinPreview();
+    if(!cdlg.open) cdlg.showModal();
+  }
+  $("ctabJoin").addEventListener("click", function(){ setClubTab("join"); });
+  $("ctabNew").addEventListener("click", function(){ setClubTab("new"); });
+  $("joinCancel").addEventListener("click", function(){ cdlg.close(); });
+  $("newCancel").addEventListener("click", function(){ cdlg.close(); });
+
+  async function updateJoinPreview(){
+    var slug = normalizeSlug($("joinSlug").value), p = $("joinPreview"), pf = $("joinPassField");
+    if(!validSlug(slug)){ p.textContent = ""; pf.hidden = false; return; }
+    var r = await sb.rpc("club_preview", { p_slug: slug });
+    if(normalizeSlug($("joinSlug").value) !== slug) return;       // la saisie a changé entre-temps
+    var row = r.data && r.data[0];
+    if(r.error || !row){ p.textContent = r.error ? "" : "Aucun club avec ce nom."; pf.hidden = false; return; }
+    p.textContent = "Club : « " + row.name + " »" + (row.has_password ? " — mot de passe requis." : " — ouvert, pas de mot de passe.");
+    pf.hidden = !row.has_password;
+  }
+  $("joinSlug").addEventListener("input", function(){ clearTimeout(previewTimer); previewTimer = setTimeout(updateJoinPreview, 350); });
+
+  var SLUG_HINT = "Deux clubs peuvent avoir le même nom, mais chaque lien doit être unique.", slugTimer = 0;
+  // Vérifie en direct si le lien est libre ; s'il vient du nom (pas modifié à la main) et qu'il est pris, on propose « -2 », « -3 »…
+  async function checkNewSlug(autoSuggest){
+    var slug = normalizeSlug($("newSlug").value), h = $("newSlugHint");
+    if(!validSlug(slug)){ h.textContent = SLUG_HINT; return; }
+    var r = await sb.rpc("club_slug_available", { p_slug: slug });
+    if(normalizeSlug($("newSlug").value) !== slug) return;           // la saisie a changé entre-temps
+    if(r.error){ h.textContent = SLUG_HINT; return; }
+    if(r.data){ h.textContent = "✔ Le lien « " + slug + " » est disponible."; return; }
+    if(autoSuggest){
+      for(var n = 2; n <= 9; n++){
+        var cand = slug.slice(0, 28) + "-" + n;
+        var a = await sb.rpc("club_slug_available", { p_slug: cand });
+        if(normalizeSlug($("newSlug").value) !== slug) return;
+        if(!a.error && a.data){ $("newSlug").value = cand; h.textContent = "« " + slug + " » est déjà pris : on te propose « " + cand + " » (tu peux le modifier)."; return; }
+      }
+    }
+    h.textContent = "✘ Le lien « " + slug + " » est déjà pris : choisis-en un autre.";
+  }
+  $("newName").addEventListener("input", function(){
+    if(slugTouched) return;
+    $("newSlug").value = slugify($("newName").value);
+    clearTimeout(slugTimer); slugTimer = setTimeout(function(){ checkNewSlug(true); }, 350);
+  });
+  $("newSlug").addEventListener("input", function(){
+    slugTouched = true;
+    clearTimeout(slugTimer); slugTimer = setTimeout(function(){ checkNewSlug(false); }, 350);
+  });
+
+  $("joinForm").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var err = $("joinErr"); err.textContent = "";
+    var slug = normalizeSlug($("joinSlug").value);
+    if(!validSlug(slug)){ err.textContent = "Entre le nom du club tel qu’il apparaît dans son lien (ex. mmi)."; return; }
+    var btn = $("joinSubmit"); btn.disabled = true;
+    try{
+      var r = await sb.rpc("join_club", { p_slug: slug, p_password: $("joinPass").value || null });
+      var code = r.error ? "error" : r.data;
+      if(code === "ok" || code === "already_member"){ cdlg.close(); await enterClub(slug); return; }
+      err.textContent = JOIN_ERR[code] || "Impossible de rejoindre ce club pour le moment.";
+    } finally { btn.disabled = false; }
+  });
+
+  $("newForm").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var err = $("newErr"); err.textContent = "";
+    var name = $("newName").value.trim(), slug = normalizeSlug($("newSlug").value), pw = $("newPass").value;
+    if(name.length < 2){ err.textContent = NEW_ERR.invalid_name; return; }
+    if(!validSlug(slug)){ err.textContent = NEW_ERR.invalid_slug; return; }
+    var btn = $("newSubmit"); btn.disabled = true;
+    try{
+      var r = await sb.rpc("create_club", { p_name: name, p_slug: slug, p_password: pw || null });
+      var code = r.error ? "error" : r.data;
+      if(code === "ok"){
+        cdlg.close(); await enterClub(slug);
+        $("clubMsg").textContent = "Club créé ! Copie le lien d’invitation pour inviter tes amis.";
+        return;
+      }
+      err.textContent = NEW_ERR[code] || "Impossible de créer le club pour le moment.";
+    } finally { btn.disabled = false; }
+  });
+
+  /* ---------- gérer son club (réservé au propriétaire) ---------- */
+  // L'interface n'est qu'un confort : chaque action est REFUSÉE par le serveur ('not_owner') si on n'est pas propriétaire.
+  var MANAGE_ERR = {
+    not_owner: "Seul le propriétaire du club peut faire ça.",
+    invalid_name: "Le nom doit faire entre 2 et 40 caractères.",
+    invalid_password: "Le mot de passe doit faire entre 4 et 64 caractères.",
+    invalid_moods: "Chaque phrase doit faire 140 caractères maximum.",
+    cannot_remove_self: "Tu ne peux pas te retirer toi-même : quitte ou supprime le club.",
+    not_member: "Cette personne n’est plus membre du club.",
+    protected: "Ce club ne peut pas être supprimé.",
+    not_authenticated: "Connecte-toi d’abord."
+  };
+  var mdlg = $("manageDlg");
+  function isOwner(){ return !!(user && ctx && ctx.club.role === "owner"); }
+  function manageMsg(t, good){ var m = $("manageMsg"); m.textContent = t || ""; m.className = "msg" + (t ? (good ? " ok" : " bad") : ""); }
+  (function buildMoodInputs(){
+    var box = $("manMoods");
+    MOOD_TIER_LABELS.forEach(function(lbl, i){
+      var row = el("div", "mood-row"), l = el("label", "", lbl), inp = el("input");
+      l.setAttribute("for", "manMood" + i);
+      inp.type = "text"; inp.id = "manMood" + i; inp.maxLength = 140; inp.autocomplete = "off";
+      row.appendChild(l); row.appendChild(inp); box.appendChild(row);
+    });
+  })();
+  function setManageTab(name){
+    ["Gen", "Mood", "Mem", "Del"].forEach(function(n){
+      $("mtab" + n).setAttribute("aria-selected", String(n === name));
+      $("mpan" + n).hidden = n !== name;
+    });
+    manageMsg("");
+    if(name === "Mem") loadManageMembers();
+  }
+  function fillMoodInputs(){
+    var c = ctx.club, base = defaultMoods(c.slug);
+    for(var i = 0; i < 12; i++){
+      var inp = $("manMood" + i);
+      inp.value = (Array.isArray(c.moods) && typeof c.moods[i] === "string") ? c.moods[i] : "";
+      inp.placeholder = base[i][1];
+    }
+  }
+  function openManage(){
+    if(!isOwner()) return;
+    var c = ctx.club;
+    $("manageTitle").textContent = "Gérer « " + c.name + " »";
+    $("manName").value = c.name; $("manPass").value = ""; $("manDelConfirm").value = "";
+    $("manLink").textContent = inviteLink(c.slug);
+    fillMoodInputs();
+    setManageTab("Gen");
+    if(!mdlg.open) mdlg.showModal();
+  }
+  async function manageCall(fn, args, okText, onOk){
+    if(!isOwner()) return false;
+    var r = await sb.rpc(fn, args), code = r.error ? "error" : r.data;
+    if(code === "ok"){ if(onOk) await onOk(); manageMsg(okText, true); return true; }
+    manageMsg(MANAGE_ERR[code] || "Action impossible pour le moment.", false);
+    return false;
+  }
+  $("clubManage").addEventListener("click", openManage);
+  $("manageClose").addEventListener("click", function(){ mdlg.close(); });
+  ["Gen", "Mood", "Mem", "Del"].forEach(function(n){ $("mtab" + n).addEventListener("click", function(){ setManageTab(n); }); });
+
+  $("manRename").addEventListener("click", function(){
+    var c = ctx.club, name = $("manName").value.trim();
+    manageCall("rename_club", { p_club: c.id, p_name: name }, "Nom enregistré.", function(){
+      c.name = name; $("manageTitle").textContent = "Gérer « " + name + " »"; applyContextUI();
+    });
+  });
+  $("manPassSave").addEventListener("click", function(){
+    var c = ctx.club, pw = $("manPass").value;
+    if(pw.length < 4){ manageMsg("Entre un mot de passe de 4 caractères minimum, ou utilise « Retirer le mot de passe ».", false); return; }
+    manageCall("set_club_password", { p_club: c.id, p_password: pw }, "Mot de passe enregistré. Donne-le à tes membres.", function(){
+      c.hasPassword = true; $("manPass").value = ""; applyContextUI();
+    });
+  });
+  $("manPassRemove").addEventListener("click", function(){
+    var c = ctx.club;
+    if(!confirm("Retirer le mot de passe ? Toute personne qui a le lien pourra rejoindre le club.")) return;
+    manageCall("set_club_password", { p_club: c.id, p_password: null }, "Mot de passe retiré : le club est ouvert.", function(){
+      c.hasPassword = false; $("manPass").value = ""; applyContextUI();
+    });
+  });
+  function saveMoods(list, okText){
+    var c = ctx.club;
+    manageCall("set_club_moods", { p_club: c.id, p_moods: list }, okText, function(){ c.moods = list; renderGauge(true); });
+  }
+  $("manMoodSave").addEventListener("click", function(){
+    var list = [];
+    for(var i = 0; i < 12; i++) list.push($("manMood" + i).value.trim());
+    saveMoods(list, "Phrases enregistrées.");
+  });
+  $("manMoodReset").addEventListener("click", function(){
+    if(!confirm("Remettre toutes les phrases par défaut ?")) return;
+    var list = []; for(var i = 0; i < 12; i++){ list.push(""); $("manMood" + i).value = ""; }
+    saveMoods(list, "Phrases par défaut rétablies.");
+  });
+
+  async function loadManageMembers(){
+    var ul = $("manMembers"); ul.replaceChildren(); ul.appendChild(el("li", "", "Chargement…"));
+    if(!isOwner()) return;
+    var c = ctx.club, tok = ctxToken;
+    var r = await sb.from("club_members").select("user_id,role,joined_at").eq("club_id", c.id).order("joined_at", { ascending:true }).limit(200);
+    if(tok !== ctxToken || !mdlg.open) return;
+    ul.replaceChildren();
+    if(r.error){ ul.appendChild(el("li", "", "Liste indisponible pour le moment.")); return; }
+    var ids = r.data.map(function(x){ return x.user_id; }), names = {};
+    names = await fetchPseudos(ids);
+    r.data.forEach(function(m){
+      var li = el("li"), nm = names[m.user_id] || "Anonyme";
+      li.appendChild(el("span", "grow", nm + (m.role === "owner" ? " (fondateur)" : "") + (m.user_id === user.id ? " — toi" : "")));
+      if(m.user_id !== user.id){
+        var b = el("button", "small danger", "Retirer");
+        b.setAttribute("aria-label", "Retirer " + nm + " du club");
+        b.addEventListener("click", function(){
+          if(!confirm("Retirer " + nm + " du club ?")) return;
+          manageCall("remove_member", { p_club: c.id, p_user: m.user_id }, nm + " a été retiré du club.", async function(){ await loadManageMembers(); loadBoard(); });
+        });
+        li.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  $("manDelete").addEventListener("click", function(){
+    var c = ctx.club;
+    if($("manDelConfirm").value.trim().toLowerCase() !== c.name.trim().toLowerCase()){ manageMsg("Tape exactement le nom du club pour confirmer.", false); return; }
+    if(!confirm("Supprimer définitivement « " + c.name + " » ?")) return;
+    manageCall("delete_club", { p_club: c.id }, "Club supprimé.", async function(){
+      mdlg.close();
+      await loadMyClubs();
+      await setContext(myClubs[0] || null);
+    });
+  });
+
   /* ---------- bascule invité <-> connecté ---------- */
   function showGuestUI(){
     $("who").textContent = "Mode invité : ta jauge reste dans ce navigateur.";
     $("btnLogin").hidden = false; $("btnLogout").hidden = true;
-    $("guestCta").hidden = false; $("phraseForm").hidden = true;
-    $("profilCard").hidden = true;
-    $("newsComposer").hidden = true; $("newsGuest").hidden = false;
+    applyContextUI();
+  }
+  function cleanClubParam(){
+    try{
+      var p = new URLSearchParams(window.location.search); p.delete("club");
+      var q = p.toString();
+      history.replaceState(null, "", window.location.pathname + (q ? "?" + q : "") + window.location.hash);
+    }catch(e){}
   }
 
   async function afterLogin(){
@@ -1329,27 +2221,30 @@ if(r.error || !r.data || !r.data.success){
       } while(tries < 5);
       if(ins.error){ say("Création du profil impossible."); await sb.auth.signOut(); return; }
       profile = ins.data;
-      // reprise du journal invité
+      // reprise de la jauge et du journal invité : ils deviennent la jauge PERSO (club_id vide)
       if(localGuest.entries.length){
         var rows = localGuest.entries.slice(-200).map(function(e){
-          return { text: e.text || "", delta: e.delta || 0, level: clamp(e.level), created_at: e.created_at };
+          return { text: e.text || "", delta: e.delta || 0, level: clamp(e.level), created_at: e.created_at, club_id: null };
         });
         await sb.from("entries").insert(rows);
-        say("Ton journal invité a été repris sur ton compte.", 6000);
+        say("Ton journal invité a été repris dans ta jauge perso.", 6000);
       }
     }
-
-    var er = await sb.from("entries").select("id,text,delta,level,created_at").order("created_at", { ascending:true }).limit(500);
-    state = { level: clamp(profile.level), entries: er.data || [] };
-
-    $("profilCard").hidden = false;
-    $("newsComposer").hidden = false; $("newsGuest").hidden = true;
-    if(newsVisible()) loadNews();
+    myProfile = profile;
     $("who").textContent = "Connecté : " + profile.pseudo;
     $("btnLogin").hidden = true; $("btnLogout").hidden = false;
-    $("guestCta").hidden = true; $("phraseForm").hidden = false;
-    $("phrase").value = profile.phrase || ""; $("phraseCount").textContent = $("phrase").value.length;
-    renderAll(); loadBoard();
+
+    await loadMyClubs();
+    var target = null;                         // on rouvre le dernier club ; la jauge perso ne compte jamais comme « dernier »
+    if(profile.last_club_id) target = myClubs.find(function(c){ return c.id === profile.last_club_id; }) || null;
+    if(!target && myClubs.length) target = myClubs[0];
+    await setContext(target);
+
+    if(pendingSlug){                           // arrivée par un lien d'invitation
+      var wanted = pendingSlug; pendingSlug = ""; inviteInfo = null; cleanClubParam();
+      var mine = myClubs.find(function(c){ return c.slug === wanted; });
+      if(mine) await setContext(mine); else openClubDlg("join", wanted);
+    }
   }
 
   if(sb){
@@ -1360,9 +2255,8 @@ if(r.error || !r.data || !r.data.success){
         user = u;
         setTimeout(afterLogin, 0);        // pas d'await dans ce callback
       } else if(!u && user){
-        user = null;
-        state = loadGuest(); showGuestUI(); renderAll(); loadBoard();
-        if(newsVisible()) loadNews();
+        user = null; myProfile = null; myClubs = []; ctx = null; ctxToken++; pendingPersist = null;
+        state = loadGuest(); showGuestUI(); renderAll(true);
       }
     });
   }
@@ -1380,25 +2274,15 @@ if(r.error || !r.data || !r.data.success){
   /* ---------- démarrage ---------- */
   state = loadGuest();
   showGuestUI();
-  loadBoard();
   renderChart(); renderHistory();
   setTimeout(renderGauge, 150);          // petite montée au chargement
+  if(sb && pendingSlug){                 // lien d'invitation : on affiche le nom du club même sans compte
+    sb.rpc("club_preview", { p_slug: pendingSlug }).then(function(r){
+      var row = r.data && r.data[0];
+      if(row){ inviteInfo = { slug: pendingSlug, name: row.name, hasPassword: row.has_password }; if(!user) applyContextUI(); }
+    }, function(){});
+  }
 })();
-</script>
-
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const popup = document.getElementById("maintenancePopup");
-  const closeButton = document.getElementById("closeMaintenance");
-
-  // Ouverture automatique à chaque visite
-  popup.showModal();
-
-  // Fermeture au clic sur le bouton
-  closeButton.addEventListener("click", function () {
-    popup.close();
-  });
-});
 </script>
 </body>
 </html>
